@@ -207,7 +207,7 @@ import { parseChatMessage, extractRoomCode } from '../utils/chat-tokens.js';
 
 const nickname = ref(platformState.myNickname);
 const roomCodeInput = ref('');
-const selectedGame = ref('lowpolyisland');
+const selectedGame = ref('quest-world');
 const loungeChatInput = ref('');
 const chatContainer = ref<HTMLElement | null>(null);
 
@@ -251,6 +251,13 @@ onMounted(() => {
 });
 
 const availableGames = [
+  {
+    id: 'quest-world',
+    name: 'The Deep Crystal Dungeon',
+    tag: '3D TECHNOMANCER RPG',
+    desc: 'Descend into the bioluminescent Crystal Cavern! Wield your energy staff, command your companion drone, blast flying targets, crack secret vaults, and play Bounty Hunter tag!',
+    badge: 'Director Approved',
+  },
   {
     id: 'lowpolyisland',
     name: 'Low-Poly Islands',

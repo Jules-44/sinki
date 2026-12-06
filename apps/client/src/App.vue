@@ -50,9 +50,10 @@
       </template>
 
       <template v-else>
-        <div :class="['room-grid', { 'convoy-mode': platformState.gameId === 'convoy-raid' || platformState.gameId === 'lowpolyisland' }]">
+        <div :class="['room-grid', { 'convoy-mode': platformState.gameId === 'convoy-raid' || platformState.gameId === 'lowpolyisland' || platformState.gameId === 'quest-world' }]">
           <div class="table-column">
-            <LowPolyIslandGame v-if="platformState.gameId === 'lowpolyisland'" />
+            <QuestWorldGame v-if="platformState.gameId === 'quest-world'" />
+            <LowPolyIslandGame v-else-if="platformState.gameId === 'lowpolyisland'" />
             <ConvoyGame v-else-if="platformState.gameId === 'convoy-raid'" />
             <SeatLayout v-else />
           </div>
@@ -77,6 +78,7 @@ import Lobby from './components/Lobby.vue';
 import SeatLayout from './components/SeatLayout.vue';
 import ConvoyGame from './components/ConvoyGame.vue';
 import LowPolyIslandGame from './components/LowPolyIslandGame.vue';
+import QuestWorldGame from './components/QuestWorldGame.vue';
 import ChatBox from './components/ChatBox.vue';
 
 const toastMessage = ref<string | null>(null);
